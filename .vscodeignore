@@ -1,0 +1,8 @@
+src/**
+out/**
+node_modules/**
+.vscode/**
+tsconfig.json
+esbuild.mjs
+**/*.ts
+**/*.map

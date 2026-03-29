@@ -1,0 +1,83 @@
+{
+  "name": "my-devtool",
+  "displayName": "My DevTool",
+  "description": "A simple VS Code extension to learn extension development",
+  "version": "0.0.1",
+  "publisher": "hrithik",
+  "license": "MIT",
+
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+
+  "categories": ["Other"],
+
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+
+  "main": "./dist/extension.js",
+
+  "contributes": {
+    "commands": [
+      {
+        "command": "myDevtool.showSystemInfo",
+        "title": "Show System Info",
+        "category": "My DevTool",
+        "icon": "$(info)"
+      },
+      {
+        "command": "myDevtool.scanTodos",
+        "title": "Scan TODOs in Current File",
+        "category": "My DevTool",
+        "icon": "$(checklist)"
+      }
+    ],
+
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "myDevtoolSidebar",
+          "title": "My DevTool",
+          "icon": "$(tools)"
+        }
+      ]
+    },
+
+    "views": {
+      "myDevtoolSidebar": [
+        {
+          "id": "myDevtool.workspaceView",
+          "name": "Workspace Info",
+          "type": "tree"
+        }
+      ]
+    },
+
+    "menus": {
+      "view/title": [
+        {
+          "command": "myDevtool.showSystemInfo",
+          "when": "view == myDevtool.workspaceView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+
+  "scripts": {
+    "compile": "tsc -p ./",
+    "bundle": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "package": "vsce package",
+    "lint": "tsc --noEmit"
+  },
+
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "esbuild": "^0.20.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
